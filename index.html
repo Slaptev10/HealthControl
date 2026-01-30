@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Трекер витаминов и ухода</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Трекер витаминов и ухода</h1>
+      <p class="subtitle">Отмечай, что уже сделано сегодня</p>
+      <div class="date" id="current-date"></div>
+    </header>
+
+    <main>
+      <!-- Витамины -->
+      <section class="card">
+        <h2>Витамины</h2>
+
+        <div class="block">
+          <h3>Утро / завтрак</h3>
+          <label class="item">
+            <input type="checkbox" data-group="vitamins" id="vit-d3-morning">
+            <span>D3: 1/4 таблетки 5000 IU + капсула 200 IU (вместе с едой с жиром)</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="vitamins" id="omega3-morning">
+            <span>Омега‑3: 1 капсула</span>
+          </label>
+        </div>
+
+        <div class="block">
+          <h3>День / обед</h3>
+          <label class="item">
+            <input type="checkbox" data-group="vitamins" id="vit-c-day">
+            <span>Витамин C: 1 капсула</span>
+          </label>
+        </div>
+
+        <div class="block">
+          <h3>Вечер / ужин</h3>
+          <label class="item">
+            <input type="checkbox" data-group="vitamins" id="mag-b6-evening">
+            <span>Магний цитрат + B6 (1 капсула 1win, не превышать суточную норму)</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="vitamins" id="omega3-evening">
+            <span>Омега‑3: 1 капсула (вторая)</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Уход утро -->
+      <section class="card">
+        <h2>Уход — утро (каждый день)</h2>
+
+        <div class="block">
+          <h3>Утренний уход</h3>
+          <label class="item">
+            <input type="checkbox" data-group="am" id="am-cleansing">
+            <span>Очищение — Likato facial cleansing gel (20–30 секунд, смыть)</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="am" id="am-cream">
+            <span>Крем — Likato с ниацинамидом и цинком (тонкий слой, избегать области вокруг глаз)</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="am" id="am-spf">
+            <span>SPF — Likato Sun Touch SPF 35 (лицо и шея за 15–20 минут до выхода)</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Уход вечер по дням недели -->
+      <section class="card">
+        <h2>Уход — вечер по дням</h2>
+
+        <div class="tabs">
+          <button class="tab-button active" data-day="mon">Пн</button>
+          <button class="tab-button" data-day="tue">Вт</button>
+          <button class="tab-button" data-day="wed">Ср</button>
+          <button class="tab-button" data-day="thu">Чт</button>
+          <button class="tab-button" data-day="fri">Пт</button>
+          <button class="tab-button" data-day="sat">Сб</button>
+          <button class="tab-button" data-day="sun">Вс</button>
+        </div>
+
+        <!-- Понедельник -->
+        <div class="day-panel active" data-day="mon">
+          <h3>Понедельник — мягкий старт</h3>
+          <label class="item">
+            <input type="checkbox" data-group="mon" id="mon-cleansing">
+            <span>Очищение — Likato cleansing gel</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="mon" id="mon-peeling-enzyme">
+            <span>Пилинг — Likato enzyme powder (30–60 секунд, смыть)</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="mon" id="mon-sos">
+            <span>SOS — Likato SOS control zinc & vitamin B3 (точечно на прыщи)</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="mon" id="mon-cream">
+            <span>Крем — с ниацинамидом и цинком на всё лицо</span>
+          </label>
+        </div>
+
+        <!-- Вторник -->
+        <div class="day-panel" data-day="tue">
+          <h3>Вторник — без кислот</h3>
+          <label class="item">
+            <input type="checkbox" data-group="tue" id="tue-cleansing">
+            <span>Очищение — гель</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="tue" id="tue-sos">
+            <span>SOS — точечно при необходимости</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="tue" id="tue-cream">
+            <span>Крем — с ниацинамидом и цинком</span>
+          </label>
+        </div>
+
+        <!-- Среда -->
+        <div class="day-panel" data-day="wed">
+          <h3>Среда — кислотный пилинг</h3>
+          <label class="item">
+            <input type="checkbox" data-group="wed" id="wed-cleansing">
+            <span>Очищение — гель</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="wed" id="wed-peeling-acid">
+            <span>Пилинг — Likato acids complex или mandelic + lactic (5–10 минут, смыть)</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="wed" id="wed-sos">
+            <span>SOS — точечно после пилинга</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="wed" id="wed-cream">
+            <span>Крем — с ниацинамидом и цинком (может слегка пощипывать)</span>
+          </label>
+        </div>
+
+        <!-- Четверг -->
+        <div class="day-panel" data-day="thu">
+          <h3>Четверг — отдых и восстановление</h3>
+          <label class="item">
+            <input type="checkbox" data-group="thu" id="thu-cleansing">
+            <span>Очищение — гель или просто вода (если кожа сухая)</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="thu" id="thu-sos">
+            <span>SOS — точечно при необходимости</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="thu" id="thu-cream">
+            <span>Крем — с ниацинамидом и цинком</span>
+          </label>
+        </div>
+
+        <!-- Пятница -->
+        <div class="day-panel" data-day="fri">
+          <h3>Пятница — маска с цинком</h3>
+          <label class="item">
+            <input type="checkbox" data-group="fri" id="fri-cleansing">
+            <span>Очищение — гель</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="fri" id="fri-mask-zinc">
+            <span>Маска — Likato zinc face mask (10–15 минут, Т‑зона или всё лицо)</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="fri" id="fri-sos">
+            <span>SOS — точечно при необходимости</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="fri" id="fri-cream">
+            <span>Крем — с ниацинамидом и цинком</span>
+          </label>
+        </div>
+
+        <!-- Суббота -->
+        <div class="day-panel" data-day="sat">
+          <h3>Суббота — второй мягкий пилинг</h3>
+          <label class="item">
+            <input type="checkbox" data-group="sat" id="sat-cleansing">
+            <span>Очищение — гель</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="sat" id="sat-peeling-soft">
+            <span>Пилинг — enzyme powder или миндальная+молочная (более мягкий вариант)</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="sat" id="sat-sos">
+            <span>SOS — точечно</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="sat" id="sat-cream">
+            <span>Крем — с ниацинамидом и цинком</span>
+          </label>
+        </div>
+
+        <!-- Воскресенье -->
+        <div class="day-panel" data-day="sun">
+          <h3>Воскресенье — полный чилл</h3>
+          <label class="item">
+            <input type="checkbox" data-group="sun" id="sun-cleansing">
+            <span>Очищение — гель или просто вода</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="sun" id="sun-sos">
+            <span>SOS — точечно (если есть высыпания)</span>
+          </label>
+          <label class="item">
+            <input type="checkbox" data-group="sun" id="sun-cream">
+            <span>Крем — с ниацинамидом и цинком</span>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <button id="reset-today" class="secondary">Сбросить галочки за сегодня</button>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
